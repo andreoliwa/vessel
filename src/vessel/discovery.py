@@ -147,6 +147,18 @@ def _register_compose_commands(group: click.Group, compose_file: str) -> None:
         run_command(_ctx(), "docker compose -f", compose_file, "stop")
 
 
+def _register_diag_command(group: click.Group, compose_file: str) -> None:
+    """Register the command that saves a diagnostic report beside the compose file."""
+
+    @group.command()
+    @click.option("--lines", default=200, show_default=True, help="Log lines to keep per service.")
+    def diag(lines: int) -> None:
+        """Save a redacted diagnostic report next to the compose file."""
+        from vessel.diagnose import write_report
+
+        click.echo(f"Wrote {write_report(compose_file, lines)}")
+
+
 def _build_click_group(app_dir: Path, extra_commands: list[click.Command] | None = None) -> click.Group:
     """Build a Click group for app_dir with generic compose commands."""
     compose_file = str(_find_compose_file(app_dir))
@@ -159,6 +171,7 @@ def _build_click_group(app_dir: Path, extra_commands: list[click.Command] | None
             click.echo(ctx.get_help())
 
     _register_compose_commands(group, compose_file)
+    _register_diag_command(group, compose_file)
 
     for cmd in extra_commands or []:
         group.add_command(cmd)
