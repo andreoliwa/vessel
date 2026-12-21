@@ -85,7 +85,7 @@ services:
     # RSSHub - Generate RSS feeds for websites that don't provide them
     # https://docs.rsshub.app/
     # Uses date-based tags for versioning
-    image: diygod/rsshub:2024-11-29
+    image: diygod/rsshub:2026-11-29
     container_name: rsshub-internal
     restart: unless-stopped
     environment:
